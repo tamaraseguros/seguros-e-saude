@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotação Rápida | Seguro Auto & Plano de Saúde</title>
+  <style>
+    :root {
+      --primary-auto: #0f4c81;
+      --primary-saude: #0d7a5f;
+      --accent: #25d366;
+      --accent-hover: #1ebe5d;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Seletor de Abas */
+    .tabs {
+      display: flex;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active-auto {
+      background: var(--primary-auto);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.3);
+    }
+
+    .tab-btn.active-saude {
+      background: var(--primary-saude);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(13, 122, 95, 0.3);
+    }
+
+    /* Card Principal */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      background: #e0f2fe;
+      color: var(--primary-auto);
+    }
+
+    .badge.saude {
+      background: #dcfce7;
+      color: var(--primary-saude);
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Formulário */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary-auto);
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Benefícios */
+    .benefits {
+      list-style: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .benefits li {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+    }
+
+    .check {
+      color: #16a34a;
+      font-weight: bold;
+    }
+
+    /* Perfil da Consultora */
+    .consultant {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      background-color: #0f4c81;
+      flex-shrink: 0;
+    }
+
+    .consultant-info h3 {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .consultant-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Abas de Alternância -->
+    <div class="tabs">
+      <button id="btn-tab-auto" class="tab-btn active-auto" onclick="setMode('auto')">
+        🚗 Seguro Auto
+      </button>
+      <button id="btn-tab-saude" class="tab-btn" onclick="setMode('saude')">
+        🏥 Plano de Saúde
+      </button>
+    </div>
+
+    <!-- SEÇÃO SEGURO AUTO -->
+    <div id="section-auto" class="card">
+      <span class="badge">Cotação em até 5 minutos</span>
+      <h1>Proteja seu veículo com até 30% de economia</h1>
+      <p class="subtitle">Comparamos nas principais seguradoras do Brasil para encontrar o melhor custo-benefício para você.</p>
+
+      <form onsubmit="enviarWhatsApp(event, 'auto')">
+        <div class="form-group">
+          <label for="auto-nome">Seu Nome</label>
+          <input type="text" id="auto-nome" placeholder="Ex: João Silva" required />
+        </div>
+
+        <div class="form-group">
+          <label for="auto-veiculo">Modelo e Ano do Veículo</label>
+          <input type="text" id="auto-veiculo" placeholder="Ex: Onix 1.0 2020 ou Honda CB 300" required />
+        </div>
+
+        <div class="form-group">
+          <label for="auto-cidade">Cidade / Estado</label>
+          <input type="text" id="auto-cidade" placeholder="Ex: Corrente - PI" required />
+        </div>
+
+        <button type="submit" class="cta-btn">
+          Receber Cotação no WhatsApp
+        </button>
+      </form>
+
+      <ul class="benefits">
+        <li><span class="check">✓</span> Guincho 24h e assistência completa em todo o país</li>
+        <li><span class="check">✓</span> Cobertura contra roubo, furto, colisão e terceiros</li>
+        <li><span class="check">✓</span> Porto, Azul, Bradesco, Tokio Marine, Allianz e mais</li>
+      </ul>
+    </div>
+
+    <!-- SEÇÃO PLANO DE SAÚDE -->
+    <div id="section-saude" class="card hidden">
+      <span class="badge saude">Individual, Familiar ou MEI/CNPJ</span>
+      <h1>Planos de Saúde com até 40% de desconto via MEI/CNPJ</h1>
+      <p class="subtitle">Atendimento rápido, exames sem fila e ampla rede credenciada para você e sua família.</p>
+
+      <form onsubmit="enviarWhatsApp(event, 'saude')">
+        <div class="form-group">
+          <label for="saude-nome">Seu Nome</label>
+          <input type="text" id="saude-nome" placeholder="Ex: Maria Oliveira" required />
+        </div>
+
+        <div class="form-group">
+          <label for="saude-idades">Idades de quem vai usar o plano</label>
+          <input type="text" id="saude-idades" placeholder="Ex: 35 anos e 8 anos" required />
+        </div>
+
+        <div class="form-group">
+          <label for="saude-tipo">Modalidade de Contratação</label>
+          <select id="saude-tipo">
+            <option value="Tenho MEI / CNPJ (Tabela com Desconto)">Tenho MEI / CNPJ (Tabela com Desconto)</option>
+            <option value="Plano Individual / Familiar (CPF)">Plano Individual / Familiar (CPF)</option>
+            <option value="Plano Empresarial (2 ou mais vidas)">Plano Empresarial (2 ou mais vidas)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="cta-btn">
+          Simular Tabela no WhatsApp
+        </button>
+      </form>
+
+      <ul class="benefits">
+        <li><span class="check">✓</span> Tabelas especiais para MEI a partir de 1 ou 2 vidas</li>
+        <li><span class="check">✓</span> Redução de carência para quem já possui plano</li>
+        <li><span class="check">✓</span> Unimed, Hapvida, Bradesco Saúde, Amil e SulAmérica</li>
+      </ul>
+    </div>
+
+    <!-- Cartão da Consultora -->
+    <div class="consultant">
+      <!-- Dica: troque a div abaixo por <img src="foto-tamara.jpg" class="avatar" alt="Consultora"> quando subir a foto dela -->
+      <div class="avatar">TM</div>
+      <div class="consultant-info">
+        <h3>Tamara Maiara</h3>
+        <p>Consultora Especialista em Seguros & Planos de Saúde • Atendimento Personalizado</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      Atendimento rápido e sem compromisso • Seus dados estão seguros.
+    </div>
+  </div>
+
+  <script>
+    // =================================================================
+    // CONFIGURAÇÃO: COLOQUE AQUI O WHATSAPP DELA (DDI + DDD + NÚMERO)
+    // =================================================================
+    const WHATSAPP_NUMERO = "5598920030324";
+
+    // Lê parâmetros da URL (ex: ?tipo=saude&app=app_clinicas)
+    const params = new URLSearchParams(window.location.search);
+    const tipoUrl = params.get("tipo");
+    const origemApp = params.get("app") || "acesso_direto";
+
+    // Alterna entre as abas Auto e Saúde
+    function setMode(mode) {
+      const secAuto = document.getElementById("section-auto");
+      const secSaude = document.getElementById("section-saude");
+      const btnAuto = document.getElementById("btn-tab-auto");
+      const btnSaude = document.getElementById("btn-tab-saude");
+
+      if (mode === "saude") {
+        secAuto.classList.add("hidden");
+        secSaude.classList.remove("hidden");
+        btnAuto.className = "tab-btn";
+        btnSaude.className = "tab-btn active-saude";
+      } else {
+        secSaude.classList.add("hidden");
+        secAuto.classList.remove("hidden");
+        btnSaude.className = "tab-btn";
+        btnAuto.className = "tab-btn active-auto";
+      }
+    }
+
+    // Abre automaticamente na aba certa se vier na URL
+    if (tipoUrl === "saude") {
+      setMode("saude");
+    } else {
+      setMode("auto");
+    }
+
+    // Monta a mensagem e abre o WhatsApp
+    function enviarWhatsApp(event, categoria) {
+      event.preventDefault();
+      let mensagem = "";
+
+      if (categoria === "auto") {
+        const nome = document.getElementById("auto-nome").value.trim();
+        const veiculo = document.getElementById("auto-veiculo").value.trim();
+        const cidade = document.getElementById("auto-cidade").value.trim();
+
+        mensagem = `Olá! Gostaria de cotar um *Seguro Auto*.\n\n` +
+                   `*Nome:* ${nome}\n` +
+                   `*Veículo:* ${veiculo}\n` +
+                   `*Cidade:* ${cidade}\n` +
+                   `_(Origem: ${origemApp})_`;
+      } else {
+        const nome = document.getElementById("saude-nome").value.trim();
+        const idades = document.getElementById("saude-idades").value.trim();
+        const tipo = document.getElementById("saude-tipo").value;
+
+        mensagem = `Olá! Gostaria de simular um *Plano de Saúde*.\n\n` +
+                   `*Nome:* ${nome}\n` +
+                   `*Idades:* ${idades}\n` +
+                   `*Modalidade:* ${tipo}\n` +
+                   `_(Origem: ${origemApp})_`;
+      }
+
+      const urlWhatsApp = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+      window.open(urlWhatsApp, "_blank");
+    }
+  </script>
+</body>
+</html>
